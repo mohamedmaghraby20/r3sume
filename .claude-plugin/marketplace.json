@@ -1,0 +1,14 @@
+{
+  "name": "r3sume",
+  "owner": {
+    "name": "mohamedmaghraby20"
+  },
+  "plugins": [
+    {
+      "name": "r3sume",
+      "source": "./",
+      "description": "A resume coach for tech and engineering roles, drawing on r/EngineeringResumes rules and success stories. Improves your resume or builds one from scratch: you tell it what you did, it turns your words into rule-checked lines you approve. Outputs PDF, Word and Overleaf LaTeX.",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+%-------------------------------------------------------------------------------
+% r3sume — Cover letter (matches the "Modern" resume template)
+% Compiler: pdfLaTeX. Overleaf-ready. Keep it to one page, 200-300 words.
+% Licence: MIT — see LICENSE in https://github.com/mohamedmaghraby20/r3sume
+%-------------------------------------------------------------------------------
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}   % letterpaper for US/Canada
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lf]{carlito}
+\usepackage{xcolor}
+\definecolor{accent}{RGB}{0,51,102}
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{9pt}
+\raggedright
+\newcommand{\sep}{\hskip 0.5em plus 0.2em\textbar\hskip 0.5em plus 0.2em\relax}
+
+\begin{document}
+% ==== BEGIN CONTENT ====
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries\color{accent} Alex Morgan}\\[4pt]
+  {\small \mbox{Berlin, Germany}\sep \mbox{alex.morgan@example.com}\sep \mbox{+49 151 0000 0000}\sep \mbox{github.com/amorgan-sample}}
+\end{center}
+\vspace{6pt}
+
+15 December 2026
+
+Hiring Team\\
+Northwind Payments, Berlin
+
+Dear Hiring Team,
+
+Your post about rebuilding merchant onboarding caught my attention, because I spent the last year on the same problem from the other side: making sign-up fast enough that small shops finish it.
+
+At Northwind I built the onboarding flow in React and TypeScript and cut the average sign-up from 14 to 6 minutes. Most of that came from small things: fewer fields, saving progress, and a Node.js check that verifies bank details before the user submits, not after.
+
+Before that I shipped 9 client products at an agency, which taught me to scope tightly and to write the Playwright tests that stop a Friday release from going wrong.
+
+I would like to bring that mix of frontend care and backend pragmatism to your payments team. I am happy to walk you through the onboarding work in more detail.
+
+Kind regards,\\
+Alex Morgan
+% ==== END CONTENT ====
+\end{document}

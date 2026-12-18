@@ -1,0 +1,140 @@
+%-------------------------------------------------------------------------------
+% r3sume — "Modern" resume template (default)
+% Single column, ATS-safe, Overleaf-ready. Compiler: pdfLaTeX.
+% Sans-serif (Carlito, a Calibri-compatible font) with one navy accent colour.
+%
+% Overleaf: New Project > Upload Project (or paste into main.tex) > Recompile.
+% Menu > Compiler must be pdfLaTeX (the default).
+%
+% Layout inspired by Jake Gutierrez's "Jake's Resume" (MIT licence).
+% Licence: MIT — see LICENSE in https://github.com/mohamedmaghraby20/r3sume
+%-------------------------------------------------------------------------------
+\documentclass[11pt]{article}
+
+% ---------------- Settings you may change ----------------
+% Paper: a4paper (most of the world) or letterpaper (US/Canada).
+\usepackage[a4paper,margin=0.6in]{geometry}
+% Density: 0 = roomy (fill an empty bottom), 1 = normal, 2 = compact (save space).
+\newcommand{\density}{1}
+% ----------------------------------------------------------
+
+% ==== STYLE: modern ====
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lf]{carlito}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{accent}{RGB}{0,51,102}
+\newcommand{\namefont}{\fontsize{24}{28}\selectfont\bfseries\color{accent}}
+\newcommand{\headlinefont}{\large}
+\newcommand{\sectionfont}{\large\bfseries\color{accent}}
+\newcommand{\sectioncase}[1]{\MakeUppercase{#1}}
+\newcommand{\rulecolor}{\color{accent}}
+\newcommand{\linkcolor}{accent}
+% ==== END STYLE ====
+
+\usepackage{microtype}
+\DisableLigatures{encoding = *, family = *}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\raggedright
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+\ifcase\density
+  \newcommand{\itemgap}{2.5pt}\newcommand{\sectiongap}{11pt}\newcommand{\entrygap}{7pt}
+\or
+  \newcommand{\itemgap}{1.2pt}\newcommand{\sectiongap}{8pt}\newcommand{\entrygap}{5pt}
+\else
+  \newcommand{\itemgap}{0pt}\newcommand{\sectiongap}{5pt}\newcommand{\entrygap}{3pt}
+\fi
+
+\titleformat{\section}{\sectionfont}{}{0pt}{\sectioncase}[{\rulecolor\vspace{-6pt}\rule{\linewidth}{0.6pt}}]
+\titlespacing*{\section}{0pt}{\sectiongap}{4pt}
+
+\newcommand{\sep}{\hskip 0.5em plus 0.2em\textbar\hskip 0.5em plus 0.2em\relax}
+\newcommand{\link}[2]{\href{#1}{\textcolor{\linkcolor}{#2}}}
+
+% \resumeheader{Name}{Headline}{contact items separated by \sep}
+\newcommand{\resumeheader}[3]{%
+  \begin{center}
+    {\namefont #1}\\[4pt]
+    \if\relax\detokenize{#2}\relax\else{\headlinefont #2}\\[3pt]\fi
+    {\small #3}
+  \end{center}\vspace{-6pt}}
+
+% \role{Job title}{Company}{Dates}{Location}{Tech stack or context — may be empty}
+\newcommand{\role}[5]{%
+  \needspace{4\baselineskip}%
+  \textbf{#1}\sep #2\hfill\textbf{#3}\par
+  \textit{#4}\if\relax\detokenize{#5}\relax\else\sep\textit{#5}\fi\par\vspace{1pt}}
+
+% \project{Name}{Tech stack}{Link shown as plain text, may be empty}
+\newcommand{\project}[3]{%
+  \needspace{3\baselineskip}%
+  \textbf{#1}\sep\textit{#2}\hfill{\small #3}\par\vspace{1pt}}
+
+% \degree{Degree}{School, Location}{Date}{Optional details}
+\newcommand{\degree}[4]{%
+  \needspace{2\baselineskip}%
+  \textbf{#1}\hfill\textbf{#3}\par
+  #2\par
+  \if\relax\detokenize{#4}\relax\else{\small #4}\par\fi\vspace{\entrygap}}
+
+% \skillline{Label}{comma, separated, items}
+\newcommand{\skillline}[2]{\textbf{#1:} #2\par\vspace{\itemgap}}
+
+\newenvironment{bullets}
+  {\begin{itemize}[leftmargin=1.1em,labelsep=0.45em,label=\textbullet,itemsep=\itemgap,topsep=1pt,parsep=0pt,partopsep=0pt]}
+  {\end{itemize}\vspace{\entrygap}}
+
+\begin{document}
+% ==== BEGIN CONTENT ====
+\resumeheader{Alex Morgan}{Software Engineer}{\mbox{Berlin, Germany}\sep \mbox{\href{mailto:alex.morgan@example.com}{alex.morgan@example.com}}\sep \mbox{+49 151 0000 0000}\sep \mbox{\link{https://linkedin.com/in/amorgan-sample}{linkedin.com/in/amorgan-sample}}\sep \mbox{\link{https://github.com/amorgan-sample}{github.com/amorgan-sample}}}
+
+\section{Summary}
+Software Engineer with 3 years of experience building payment and booking products for web and mobile. Experienced in full-stack development using TypeScript, React, Node.js and PostgreSQL, with practical skills in testing, performance optimization and code review.
+
+\section{Experience}
+\role{Software Engineer}{Northwind Payments}{Mar 2024 – Present}{Berlin, Germany}{TypeScript, React, Node.js, PostgreSQL, AWS}
+\begin{bullets}
+  \item Cut merchant sign-up time from 14 to 6 minutes by rebuilding the onboarding flow in React
+  \item Reduced checkout UI bugs by \textasciitilde{}35\% by replacing 30+ jQuery pages with a shared React library
+  \item Removed a daily manual refund check by building a Node.js service that reconciles bank files
+  \item Lowered production regressions in checkout by \textasciitilde{}60\% by adding Playwright tests to CI
+\end{bullets}
+
+\role{Frontend Developer}{Contoso Studio}{June 2022 – Feb 2024}{Remote}{Next.js, Tailwind CSS, Redux, REST}
+\begin{bullets}
+  \item Increased online bookings for a retail client by 25\% by rebuilding their site in Next.js
+  \item Halved dashboard load time by moving data fetching from Redux to cached TanStack Query calls
+  \item Brought every key page of a public-sector portal to WCAG AA by fixing all audit findings
+\end{bullets}
+
+\section{Projects}
+\project{Ledgerly}{TypeScript, NestJS, PostgreSQL, Docker}{\link{https://github.com/amorgan-sample/ledgerly}{github.com/amorgan-sample/ledgerly}}
+\begin{bullets}
+  \item Grew an open-source expense splitter to \textasciitilde{}1,200 monthly users with live currency conversion
+  \item Cut deploy time to under 4 minutes by automating tests and Docker builds with GitHub Actions
+\end{bullets}
+
+\project{Trailmap}{React Native, Expo, Mapbox}{\link{https://github.com/amorgan-sample/trailmap}{github.com/amorgan-sample/trailmap}}
+\begin{bullets}
+  \item Made hiking maps usable with no signal by caching map tiles per route on the device
+\end{bullets}
+
+\section{Skills}
+\skillline{Languages}{TypeScript, JavaScript, SQL}
+\skillline{Frameworks}{React, Next.js, Node.js, NestJS, React Native, Tailwind CSS}
+\skillline{Tools}{PostgreSQL, Docker, AWS, Git, GitHub Actions, Playwright, TanStack Query}
+\skillline{Spoken languages}{English (C1), German (B2)}
+
+\section{Education}
+\degree{Bachelor of Science in Software Engineering}{Northfield University, Manchester, UK}{June 2022}{}
+% ==== END CONTENT ====
+\end{document}

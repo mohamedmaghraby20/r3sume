@@ -1,0 +1,17 @@
+# Personal data — never publish
+*.pdf
+/my-resumes/
+/my-cvs/
+research/
+
+# Tooling / OS
+*-workspace/
+.claude/
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

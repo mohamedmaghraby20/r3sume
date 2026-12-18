@@ -1,0 +1,20 @@
+{
+  "name": "r3sume",
+  "version": "1.0.0",
+  "description": "A resume coach for tech and engineering roles, drawing on r/EngineeringResumes rules and success stories. Improves your resume or builds one from scratch: you tell it what you did, it turns your words into rule-checked lines you approve. Outputs PDF, Word and Overleaf LaTeX.",
+  "author": {
+    "name": "mohamedmaghraby20"
+  },
+  "homepage": "https://github.com/mohamedmaghraby20/r3sume",
+  "repository": "https://github.com/mohamedmaghraby20/r3sume",
+  "license": "MIT",
+  "keywords": [
+    "resume",
+    "career",
+    "job-search",
+    "ats",
+    "latex",
+    "overleaf",
+    "cover-letter"
+  ]
+}
